@@ -1,0 +1,8 @@
+1. Asking for json is not enough by itself because ai model can generate any type of fields which are inconsistent when expected by the consumers
+2. Pydantic validation protects me from incorrect json and prevents passing the inconsistent data further down to other services. 
+3. Literal only allows the assigned field to have the keywords defined in the array. This provides better runtime validation and also prevents the ai model to produce random keywords and thus improving output consistency.
+4. Json parsing failure means that the passed string failed to be parsed into a json object due to some incorrect data type or structure in the input string whereas in pydantic validation, it checks if the json object has the correct schema or not. 
+5. It should be valid json otherwise the ai model can produce inconsistent responses in terms of syntax.
+6. It would fail in the json parsing and decoding step 
+7. it adds redundancy which can lead to maintainance cost.
+8. There's no point of retrying the json parsing failures because that failure has more chances of occuring again in the same scenerio. In The input prompt, expected output structure needs to be looked at to make sure correct json is generated. Same logic for validations as well. If the validation is failing then it must be possible that model has understood the task in a wrong manner.

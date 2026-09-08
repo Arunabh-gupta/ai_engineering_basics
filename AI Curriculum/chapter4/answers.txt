@@ -1,0 +1,10 @@
+1. If ai model is allowed to execute the tool, it would mean to give access to databases, api's or sensitive workflows like payment systems and can cause unpredictable behaviour. That's why an AI model only decides the intent while runtime runs and executes the code.
+2. AI model can provide arguments in different data types which can cause issues during code executions. That's why arguments validation is also required. validation checks for missing fields, any extra fields as well. 
+validating tool name checks if the generated tool even exists or not while validating tool_arguments checks if the data passed in the function is correct and safe or not.
+4. "none" matches the declared Literal values in the ToolDecision and is easier to branch on. null would require an optional type such as literal[...] | none
+5. Without argument validation, wrong argument types, missing arguments or extra arguments can cause unpredictable function crashes due to data type mismatches.
+6. I would wrap the tool execution inside a try catch block and in case of any exceptions I would raise the error and send the error back to the runtime in a structured format.
+7. AI model would be able to use that result to generate a more human readable form or just send that result in a structured format such as json. 
+8. The biggest security risk that I can think of is prompt injection. When we promote the ai agent to execute code, malicious prompts can cause the ai model to break the server or cause data leaks as well.
+9. In provider native function calling, the provider ai model would call the functions on it's end itself and give us the final result instead of giving the chosen tool first and then accepting the result of that tool in a different api call. This way, a single api call is saved in the provider native tool calling.
+10. The success log, tools exceptions, tool validation successes and errors, argument validation and errors, ai model api call successes and failures. These logs would give us an idea of what steps are failing if the final output is not the same the expected one. 

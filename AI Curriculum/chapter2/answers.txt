@@ -1,0 +1,10 @@
+1. In a basic a lot of guess work about what is a good response is left to the ai model. These guesses are statisticaly average but can't be specific to our use case specifically. Whereas in a structured prompt a lot of that guess work is removed and only thing left is producing or executing a task. 
+2. Role of the mode, context, task, constraints. These are the primary parts of the prompt which makes it easier to evaluate the output.
+3. The examples in the few shot prompt allows to give a response structure context to the model which makes the future responses more predictable and consistant with the requirement.
+4. Adding poorly chosen few shot examples would cause the model misunderstand a particular task and thus produce inaccurate or hallucinated results.
+5. This is better because a role, labels and output_format can be passed dynamically for every new requirement and it makes it easier to make custom structured prompts. 
+6. The main problem is that the function only checks weather a certain string exists or not, not weather the response is actually good or not. 
+7. It does't gurantee correctness of the situation and doesn't provide more reason of why urgency is high or medium since it doesn't provide any correctness.
+8. First I would add a output schema so the model can only return valid fields. I can also add a confidence score for the urgency and reason fields. 
+9. We can check the outputs on the basis of confidence score, details of the response, clarity of the output, it's structure and many other parameters
+10. I would prefer few shot prompting in cases where the ai model might not have the idea of what is a correct according to my requirement and context. In cases where I am doing some poc or trying to figure out some new tools, I can use basic prompting.
