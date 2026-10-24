@@ -1,0 +1,62 @@
+[
+    {
+        "id": "doc_001",
+        "title": "Password Reset",
+        "text": "Users can reset their password from account settings by clicking on 'Security & Login' and selecting 'Change Password'.",
+        "category": "account"
+    },
+    {
+        "id": "doc_002",
+        "title": "Two-Factor Authentication Setup",
+        "text": "Enable two-factor authentication (2FA) in security settings to add an extra layer of protection to your account.",
+        "category": "security"
+    },
+    {
+        "id": "doc_003",
+        "title": "Updating Billing Information",
+        "text": "To update your credit card details or billing address, navigate to the Billing section under organization settings.",
+        "category": "billing"
+    },
+    {
+        "id": "doc_004",
+        "title": "API Key Management",
+        "text": "Generate, rotate, or revoke API tokens from the developer console to securely authenticate external integration requests.",
+        "category": "developer"
+    },
+    {
+        "id": "doc_005",
+        "title": "User Role Permissions",
+        "text": "Administrators can assign roles such as Admin, Editor, or Viewer to manage access levels across team members.",
+        "category": "account"
+    },
+    {
+        "id": "doc_006",
+        "title": "Downloading Monthly Invoices",
+        "text": "Invoices are generated on the 1st of every month and can be downloaded in PDF format from the Billing History page.",
+        "category": "billing"
+    },
+    {
+        "id": "doc_007",
+        "title": "Webhook Notifications",
+        "text": "Configure webhook endpoints to receive real-time HTTP POST notifications when specific platform events occur.",
+        "category": "developer"
+    },
+    {
+        "id": "doc_008",
+        "title": "Account Deletion Request",
+        "text": "To permanently delete your account and remove all associated data, submit a deletion request from the Privacy Portal.",
+        "category": "account"
+    },
+    {
+        "id": "doc_009",
+        "title": "Session Activity Logs",
+        "text": "Review active sessions, login history, and IP addresses under the Security Audit tab to monitor unauthorized access.",
+        "category": "security"
+    },
+    {
+        "id": "doc_010",
+        "title": "SSO Configuration Guide",
+        "text": "Set up Single Sign-On (SSO) using SAML 2.0 or OpenID Connect to streamline enterprise user authentication.",
+        "category": "security"
+    }
+]
