@@ -24,7 +24,7 @@ def get_config() -> ModelConfig:
     temperature=os.getenv("TEMPERATURE") or 1
     top_p=os.getenv("TOP_P") or 0.95
     max_tokens=os.getenv("MAX_TOKENS") or 16384
-    input_type = os.getenv("INPUT_TYPE")
+    input_type = os.getenv("INPUT_TYPE_QUERY")
     encoding_format = os.getenv("ENCODING_FORMAT")
     truncate = os.getenv("TRUNCATE")
 
