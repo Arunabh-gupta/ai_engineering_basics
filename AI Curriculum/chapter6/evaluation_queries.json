@@ -1,0 +1,92 @@
+[
+  {
+    "query_id": "q_001",
+    "query": "Why does Mrs. Bennet want her daughters to marry wealthy men?",
+    "expected_topics": ["marriage", "financial security", "Mrs. Bennet"],
+    "relevant_keywords": ["marriage", "fortune", "estate", "daughters"]
+  },
+  {
+    "query_id": "q_002",
+    "query": "Why does Elizabeth initially dislike Mr. Darcy?",
+    "expected_topics": ["Elizabeth Bennet", "Mr. Darcy", "first impressions", "pride"],
+    "relevant_keywords": ["Darcy", "Elizabeth", "pride", "dislike"]
+  },
+  {
+    "query_id": "q_003",
+    "query": "How does Mr. Bingley behave when he first meets Jane Bennet?",
+    "expected_topics": ["Mr. Bingley", "Jane Bennet", "attraction", "Netherfield"],
+    "relevant_keywords": ["Bingley", "Jane", "Netherfield", "admiration"]
+  },
+  {
+    "query_id": "q_004",
+    "query": "What role does Wickham play in Elizabeth's changing opinion of Darcy?",
+    "expected_topics": ["Wickham", "Darcy", "misunderstanding", "deception"],
+    "relevant_keywords": ["Wickham", "Darcy", "officer", "injury"]
+  },
+  {
+    "query_id": "q_005",
+    "query": "Why does Mr. Collins propose to Elizabeth?",
+    "expected_topics": ["Mr. Collins", "Elizabeth Bennet", "marriage proposal", "inheritance"],
+    "relevant_keywords": ["Collins", "proposal", "marriage", "Longbourn"]
+  },
+  {
+    "query_id": "q_006",
+    "query": "Why does Elizabeth reject Mr. Collins's proposal?",
+    "expected_topics": ["Elizabeth Bennet", "rejection", "independence", "marriage"],
+    "relevant_keywords": ["Elizabeth", "reject", "proposal", "feelings"]
+  },
+  {
+    "query_id": "q_007",
+    "query": "What is the significance of Charlotte Lucas marrying Mr. Collins?",
+    "expected_topics": ["Charlotte Lucas", "Mr. Collins", "practical marriage", "security"],
+    "relevant_keywords": ["Charlotte", "Collins", "marriage", "comfortable"]
+  },
+  {
+    "query_id": "q_008",
+    "query": "Why does Lydia run away with Wickham?",
+    "expected_topics": ["Lydia Bennet", "Wickham", "elopement", "impulsiveness"],
+    "relevant_keywords": ["Lydia", "Wickham", "Brighton", "run away"]
+  },
+  {
+    "query_id": "q_009",
+    "query": "How does Darcy help resolve the crisis caused by Lydia and Wickham?",
+    "expected_topics": ["Darcy", "Lydia", "Wickham", "responsibility", "marriage"],
+    "relevant_keywords": ["Darcy", "Wickham", "Lydia", "marriage", "debts"]
+  },
+  {
+    "query_id": "q_010",
+    "query": "Why does Lady Catherine object to Elizabeth marrying Darcy?",
+    "expected_topics": ["Lady Catherine", "Elizabeth", "Darcy", "social class"],
+    "relevant_keywords": ["Lady Catherine", "Elizabeth", "Darcy", "family", "rank"]
+  },
+  {
+    "query_id": "q_011",
+    "query": "How does Elizabeth's view of Darcy change after reading his letter?",
+    "expected_topics": ["Elizabeth", "Darcy's letter", "self-reflection", "misjudgment"],
+    "relevant_keywords": ["letter", "Darcy", "Elizabeth", "reflection", "Wickham"]
+  },
+  {
+    "query_id": "q_012",
+    "query": "What causes Jane and Bingley's relationship to be interrupted?",
+    "expected_topics": ["Jane", "Bingley", "separation", "Bingley's sisters", "Darcy"],
+    "relevant_keywords": ["Jane", "Bingley", "London", "Caroline", "separation"]
+  },
+  {
+    "query_id": "q_013",
+    "query": "What does the novel suggest about marrying for love versus financial security?",
+    "expected_topics": ["marriage", "love", "financial security", "social expectations"],
+    "relevant_keywords": ["marriage", "love", "fortune", "happiness", "security"]
+  },
+  {
+    "query_id": "q_014",
+    "query": "Which characters demonstrate poor judgment or unreliable first impressions?",
+    "expected_topics": ["judgment", "first impressions", "Elizabeth", "Darcy", "Wickham"],
+    "relevant_keywords": ["judgment", "appearance", "prejudice", "first impression"]
+  },
+  {
+    "query_id": "q_015",
+    "query": "What are the main themes of Pride and Prejudice?",
+    "expected_topics": ["pride", "prejudice", "marriage", "class", "reputation"],
+    "relevant_keywords": ["pride", "prejudice", "marriage", "class", "reputation"]
+  }
+]

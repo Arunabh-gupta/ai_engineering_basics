@@ -6,3 +6,4 @@ httpx
 pytest
 pydantic
 python-multipart
+redis

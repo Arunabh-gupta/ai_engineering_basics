@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from models.SearchRequest import SearchRequest
 from models.SearchResponse import SearchResponse
 from models.CreateChunksResponse import CreateChunksResponse
+from models.EvaluationResult import EvaluationResult
 from embedding_client import embedding_client
 from pathlib import Path
 import json
@@ -12,6 +13,7 @@ from embedding_service import build_embeddings
 from vector_store import set_store, all_records
 from services.vector_search_service import vector_search
 from services.chunking_service import create_chunks_from_upload
+from evaluation.evaluation import get_queries_evaluation
 DOCUMENTS_PATH = Path(__file__).resolve().parent / "documents.json"
 
 @asynccontextmanager
@@ -21,7 +23,6 @@ async def lifespan(app: FastAPI):
     document_data = None
     with open(DOCUMENTS_PATH, "r", encoding="utf-8") as file:
         document_data = json.load(file)
-
     try:
         set_store(build_embeddings(document_data, embedding_client))
     except Exception as err:
@@ -57,4 +58,12 @@ async def create_document_chunks(
 ) -> CreateChunksResponse:
 
     results = await create_chunks_from_upload(file, file.filename, chunk_size, overlap)
+    return results
+
+@app.post("/evaluate", response_model=list[EvaluationResult])
+async def get_evaluation(
+    file: UploadFile,
+    top_k: int
+) -> list[EvaluationResult]:
+    results = await get_queries_evaluation(file, top_k)
     return results

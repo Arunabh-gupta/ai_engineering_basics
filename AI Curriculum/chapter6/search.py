@@ -1,32 +1,43 @@
-from similarity import cosine_similarity
-from vector_store import all_records
-from embedding_service import get_query_embedding
-from models.SearchResponse import SearchResponse , SearchResult 
-from embedding_client import embedding_client
 import json
 
-def search(query, top_k=3, threshold=0.0) -> SearchResponse:
-    print(f"Inside search.py, search()")
-    query_embedding = get_query_embedding(query, embedding_client)
-    similarity_scores = []
-    all_document_records = all_records()
-    for record in all_document_records:
-        score = cosine_similarity(query_embedding, record.embedding)
-        print(score)
-        if score >= threshold:
-            vector_with_score = SearchResult(
-                document_id=record.document_id,
-                title=record.title,
-                text=record.text,
-                category=record.category,
-                score=score
-            )
-            similarity_scores.append(vector_with_score)
+from cache import redis_client
+from embedding_client import embedding_client
+from models.SearchResponse import SearchResponse, SearchResult
+from similarity import cosine_similarity
 
-    print(similarity_scores)
-    top_k_scores = sorted(similarity_scores, key=lambda x: x.score)[:top_k]
-    search_response = SearchResponse(
-        query=query,
-        results=top_k_scores
-    )
-    return search_response
+
+def search(query, top_k=3, threshold=0.0) -> SearchResponse:
+    """Search the chunk records cached in Redis by cosine similarity."""
+    if top_k < 1:
+        raise ValueError("top_k must be greater than zero")
+
+    cached_chunks = redis_client.get("DOCUMENT_CHUNKS")
+    if cached_chunks is None:
+        raise ValueError(
+            "No document chunks are cached in Redis. Create chunks before searching."
+        )
+
+    chunk_records = json.loads(cached_chunks)
+    query_embedding = embedding_client.get_embeddings([query])
+    similarity_scores: list[SearchResult] = []
+
+    for record in chunk_records:
+        chunk = record["chunk"]
+        score = cosine_similarity(query_embedding, record["embedding"])
+        if score >= threshold:
+            similarity_scores.append(
+                SearchResult(
+                    document_id=chunk["document_id"],
+                    title=chunk["chunk_id"],
+                    text=chunk["chunk_text"],
+                    category="chunk",
+                    score=score,
+                )
+            )
+
+    top_k_scores = sorted(
+        similarity_scores,
+        key=lambda result: result.score,
+        reverse=True,
+    )[:top_k]
+    return SearchResponse(query=query, results=top_k_scores)
