@@ -3,11 +3,11 @@ from __future__ import annotations
 from fastapi import UploadFile
 
 from chunking import get_document_chunks as chunk_text
-from models.GetChunksRequest import GetChunksRequest
-from models.GetChunksResponse import GetChunksResponse
+from models.CreateChunksRequest import CreateChunksRequest
+from models.CreateChunksResponse import CreateChunksResponse
 
 
-def get_document_chunks(request: GetChunksRequest) -> GetChunksResponse:
+def create_document_chunks(request: CreateChunksRequest) -> CreateChunksResponse:
     """Build a validated response around the standalone chunking function."""
     chunks = chunk_text(
         text=request.text,
@@ -16,19 +16,19 @@ def get_document_chunks(request: GetChunksRequest) -> GetChunksResponse:
         overlap=request.overlap,
     )
 
-    return GetChunksResponse(
+    return CreateChunksResponse(
         document_id=request.document_id,
         chunks=chunks,
         chunk_count=len(chunks),
     )
 
 
-async def get_chunks_from_upload(
+async def create_chunks_from_upload(
     upload: UploadFile,
     document_id: str,
     chunk_size: int = 1200,
     overlap: int = 150,
-) -> GetChunksResponse:
+) -> CreateChunksResponse:
     """Read a UTF-8 text upload and pass normalized text to the chunker."""
     file_bytes = await upload.read()
     try:
@@ -36,10 +36,10 @@ async def get_chunks_from_upload(
     except UnicodeDecodeError as error:
         raise ValueError("Only UTF-8 text files are supported currently") from error
 
-    request = GetChunksRequest(
+    request = CreateChunksRequest(
         document_id=document_id,
         text=text,
         chunk_size=chunk_size,
         overlap=overlap,
     )
-    return get_document_chunks(request)
+    return create_document_chunks(request)

@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field, model_validator
 
 
-class GetChunksRequest(BaseModel):
+class CreateChunksRequest(BaseModel):
     document_id: str = Field(min_length=1)
     text: str = Field(min_length=1)
     chunk_size: int = Field(default=1200, ge=1)

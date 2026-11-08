@@ -4,14 +4,14 @@ from fastapi import FastAPI, UploadFile
 from contextlib import asynccontextmanager
 from models.SearchRequest import SearchRequest
 from models.SearchResponse import SearchResponse
-from models.GetChunksResponse import GetChunksResponse
+from models.CreateChunksResponse import CreateChunksResponse
 from embedding_client import embedding_client
 from pathlib import Path
 import json
 from embedding_service import build_embeddings
 from vector_store import set_store, all_records
 from services.vector_search_service import vector_search
-from document_chunking.chunking_service import get_chunks_from_upload
+from services.chunking_service import create_chunks_from_upload
 DOCUMENTS_PATH = Path(__file__).resolve().parent / "documents.json"
 
 @asynccontextmanager
@@ -49,12 +49,12 @@ def search(request: SearchRequest) -> SearchResponse:
     results = vector_search(request)
     return results
 
-@app.post("/document/chunks", response_model=GetChunksResponse)
-async def get_document_chunks(
+@app.post("/document/chunks", response_model=CreateChunksResponse)
+async def create_document_chunks(
     file: UploadFile, 
     chunk_size: Optional[int] = None,             
     overlap: Optional[int] = None       
-) -> GetChunksResponse:
+) -> CreateChunksResponse:
 
-    results = await get_chunks_from_upload(file, file.filename, chunk_size, overlap)
+    results = await create_chunks_from_upload(file, file.filename, chunk_size, overlap)
     return results
