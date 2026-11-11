@@ -268,3 +268,110 @@ document text → embedding vector
 document ID + metadata + vector → searchable in-memory record
 ```
 
+## Retrieval and Evaluation Notes
+
+### Cosine Similarity
+
+Cosine similarity compares the direction of two vectors:
+
+```text
+small angle → score near 1 → highly similar
+90 degrees  → score near 0 → unrelated
+large angle → lower score
+```
+
+Vectors must have the same dimension. Zero-magnitude vectors must be rejected because the cosine formula would divide by zero.
+
+### Chunking
+
+Chunking divides a long document into smaller searchable pieces. Smaller focused chunks improve retrieval precision and fit model context limits.
+
+Overlap repeats text between neighboring chunks so important context is not lost at boundaries.
+
+Each chunk should retain:
+
+```text
+document_id
+chunk_id
+chunk_index
+chunk_text
+metadata
+embedding
+```
+
+### Component Responsibilities
+
+```text
+chunking layer     → splits document text
+embedding layer    → generates document/query vectors
+cache              → avoids repeated expensive work
+vector store       → stores vectors and metadata
+search layer       → ranks results by similarity
+```
+
+These responsibilities should remain separate so each component can be tested and replaced independently.
+
+### Top-k and Threshold
+
+`top_k` is the maximum number of results returned.
+
+A similarity threshold is the minimum score a result must reach. Results below the threshold are removed before applying `top_k`.
+
+```text
+score results
+    ↓
+remove scores below threshold
+    ↓
+sort descending
+    ↓
+return top k
+```
+
+### Retrieval Evaluation
+
+Evaluation measures search quality, not just code correctness.
+
+Create test queries with known relevant document or chunk IDs.
+
+Precision@k:
+
+```text
+relevant results in top-k / total results returned in top-k
+```
+
+Recall@k:
+
+```text
+relevant results in top-k / total relevant documents
+```
+
+`len(relevant_documents)` is only a count, not Precision@k.
+
+Useful evaluation experiments include:
+
+- different chunk sizes
+- different overlap values
+- different `top_k` values
+- different similarity thresholds
+- different embedding models
+- title included versus title excluded from embedded text
+
+### Scaling
+
+For large collections, replace a Python list with a vector database or indexed vector store. Large-scale retrieval may require:
+
+- approximate nearest-neighbor indexes
+- metadata filtering
+- embedding caching
+- batch processing
+- sharding or partitioning
+- reranking retrieved results
+
+### Interview Corrections
+
+- An embedding represents the meaning of text, not necessarily one token.
+- Documents and queries should use the same compatible embedding model and vector space.
+- Different vector dimensions prevent similarity calculation; they do not merely reduce accuracy.
+- Cosine similarity is the cosine of the angle between vectors.
+- Recall can be simplified as a boolean in a single-answer exercise, but formally it is a ratio.
+
