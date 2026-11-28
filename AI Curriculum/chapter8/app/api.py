@@ -6,6 +6,7 @@ from models.CreateChunksResponse import CreateChunksResponse
 from models.EvaluationResult import EvaluationResult
 from services.vector_search_service import vector_search
 from services.chunking_service import create_chunks_from_upload
+from services.ai_service import answer
 from evaluation.evaluation import get_queries_evaluation
 
 @asynccontextmanager
@@ -14,7 +15,7 @@ async def lifespan(app: FastAPI):
     yield
     print("Server shutting down...")
 
-app = FastAPI(title="Chapter 7 Redis-backed Semantic Search", lifespan=lifespan)
+app = FastAPI(title="Chapter 8 RAG pipeline", lifespan=lifespan)
 
 
 @app.get("/health")
@@ -25,6 +26,10 @@ def health() -> dict[str, str]:
 @app.post("/search", response_model=SearchResponse)
 def search(request: SearchRequest) -> SearchResponse:
     return vector_search(request)
+
+@app.post("/ask")
+def ask(request: SearchRequest):
+    return answer(request)
 
 @app.post("/document/chunks", response_model=CreateChunksResponse)
 async def create_document_chunks(

@@ -1,7 +1,6 @@
 from openai import OpenAI
-from app.config_reader import ModelConfig
 from dotenv import load_dotenv
-from app.config_reader import get_config
+from app.config_reader import get_config, ModelConfig
 class EmbeddingClient:
     def __init__(self, config: ModelConfig):
         self.client = OpenAI(
