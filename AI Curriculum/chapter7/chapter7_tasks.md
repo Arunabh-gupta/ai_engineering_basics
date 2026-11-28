@@ -1,16 +1,10 @@
 ## Chapter 7 Remaining Steps
 
-### 1. Duplicate-ID Validation
+### 1. Duplicate-ID Handling
 
-Implement duplicate handling in Redis.
-
-Decide whether duplicate `chunk_id` should:
-
-- reject the record
-- replace the existing record
-- update only if content changed
-
-Recommended for now: reject duplicates unless explicitly replacing.
+Duplicate `chunk_id` values currently replace the existing record. This is
+intentional because the Redis key is deterministic and re-ingestion should
+update stale content rather than create duplicate records.
 
 ---
 

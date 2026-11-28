@@ -23,8 +23,10 @@ def cosine_similarity(vector_a: list[float], vector_b: list[float]) -> float:
     magnitude_a = math.sqrt(sum(x**2 for x in vector_a))
     magnitude_b = math.sqrt(sum(x**2 for x in vector_b))
 
-    cosine_similarity = dot_product/(magnitude_a*magnitude_b)
-    return cosine_similarity           
+    if magnitude_a == 0 or magnitude_b == 0:
+        raise ValueError("Zero magnitude vector is not allowed")
+
+    return dot_product / (magnitude_a * magnitude_b)
 
 
 # test_cases = [

@@ -3,6 +3,9 @@ from __future__ import annotations
 import hashlib
 import json
 
+from fastapi import HTTPException
+from redis.exceptions import RedisError
+
 from models.Chunk import Chunk
 from app.embedding_client import embedding_client
 from redis_store.redis_client import cache_key, redis_client
@@ -46,7 +49,10 @@ def get_document_chunks(
             chunk_key = cache_key("chunk", identity)
             embedding_key = cache_key("embedding", identity)
 
-            cached_chunk = redis_client.get(chunk_key)
+            try:
+                cached_chunk = redis_client.get(chunk_key)
+            except RedisError as error:
+                raise HTTPException(status_code=503, detail="Redis is unavailable") from error
             if cached_chunk is not None:
                 new_chunk = Chunk(**json.loads(cached_chunk))
             else:
@@ -56,14 +62,29 @@ def get_document_chunks(
                     chunk_index=chunk_index,
                     chunk_text=chunk_text,
                 )
-                redis_client.set(chunk_key, new_chunk.model_dump_json())
+                try:
+                    redis_client.set(chunk_key, new_chunk.model_dump_json())
+                except RedisError as error:
+                    raise HTTPException(status_code=503, detail="Redis is unavailable") from error
 
             # Retain embeddings in Redis and use them to avoid repeating the
             # expensive embedding request on subsequent chunking calls.
-            cached_embedding = redis_client.get(embedding_key)
+            try:
+                cached_embedding = redis_client.get(embedding_key)
+            except RedisError as error:
+                raise HTTPException(status_code=503, detail="Redis is unavailable") from error
             if cached_embedding is None:
-                chunk_embedding = embedding_client.get_embeddings([new_chunk.chunk_text])
-                redis_client.set(embedding_key, json.dumps(chunk_embedding))
+                try:
+                    chunk_embedding = embedding_client.get_embeddings([new_chunk.chunk_text])
+                except Exception as error:
+                    raise HTTPException(
+                        status_code=502,
+                        detail="Failed to create an embedding for a document chunk.",
+                    ) from error
+                try:
+                    redis_client.set(embedding_key, json.dumps(chunk_embedding))
+                except RedisError as error:
+                    raise HTTPException(status_code=503, detail="Redis is unavailable") from error
             else:
                 chunk_embedding = json.loads(cached_embedding)
 
@@ -80,5 +101,8 @@ def get_document_chunks(
             break
         start += step
 
-    redis_client.set("DOCUMENT_CHUNKS", json.dumps(document_chunk_records))
+    try:
+        redis_client.set("DOCUMENT_CHUNKS", json.dumps(document_chunk_records))
+    except RedisError as error:
+        raise HTTPException(status_code=503, detail="Redis is unavailable") from error
     return chunks

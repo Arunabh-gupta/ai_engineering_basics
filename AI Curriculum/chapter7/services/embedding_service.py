@@ -45,7 +45,7 @@ def build_embeddings(document_chunks: list[Chunk], embedding_client):
     
     records = []
     
-    for chunk, ind in document_chunks:
+    for chunk in document_chunks:
         if chunk.chunk_text and chunk.chunk_text.strip():
             embeddings = None
             try:

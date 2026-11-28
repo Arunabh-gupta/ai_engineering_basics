@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from fastapi import UploadFile
+from fastapi import HTTPException
 
 from models.EvaluationResult import EvaluationResult
 from models.SearchResponse import SearchResult
@@ -31,10 +32,14 @@ async def get_queries_evaluation(
 
     queries = await get_json_from_file_upload(file)
     if not isinstance(queries, list):
-        raise ValueError("The uploaded JSON must contain a list of queries")
+        raise HTTPException(status_code=400, detail="Malformed upload: JSON must contain a list of queries.")
 
     results: list[EvaluationResult] = []
     for query_data in queries:
+        if not isinstance(query_data, dict) or not isinstance(query_data.get("query"), str) or not query_data["query"].strip():
+            raise HTTPException(status_code=400, detail="Malformed upload: every query must include a non-empty query string.")
+        if "query_id" not in query_data:
+            raise HTTPException(status_code=400, detail="Malformed upload: every query must include query_id.")
         query_text = query_data["query"]
         expected_terms = [
             *query_data.get("expected_topics", []),
