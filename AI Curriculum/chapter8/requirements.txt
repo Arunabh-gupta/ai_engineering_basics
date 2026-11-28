@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+openai
+python-dotenv
+pydantic>=2,<3
+redis
+httpx
+pytest
+python-multipart
