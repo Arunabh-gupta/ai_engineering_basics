@@ -4,6 +4,7 @@ from models.SearchRequest import SearchRequest
 from models.SearchResponse import SearchResponse
 from models.CreateChunksResponse import CreateChunksResponse
 from models.EvaluationResult import EvaluationResult
+from models.AskResponse import AskResponse
 from services.vector_search_service import vector_search
 from services.chunking_service import create_chunks_from_upload
 from services.ai_service import answer
@@ -27,7 +28,7 @@ def health() -> dict[str, str]:
 def search(request: SearchRequest) -> SearchResponse:
     return vector_search(request)
 
-@app.post("/ask")
+@app.post("/ask", response_model=AskResponse)
 def ask(request: SearchRequest):
     return answer(request)
 

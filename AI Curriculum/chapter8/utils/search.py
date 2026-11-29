@@ -9,7 +9,7 @@ from models.SearchResponse import SearchResponse, SearchResult
 from utils.similarity import cosine_similarity
 
 
-def search(query, top_k=3, threshold=0.0, filters: dict | None = None) -> SearchResponse:
+def search(query, top_k=3, threshold=0.0) -> SearchResponse:
     """Search the chunk records cached in Redis by cosine similarity."""
     if top_k < 1:
         raise ValueError("top_k must be greater than zero")
@@ -43,12 +43,9 @@ def search(query, top_k=3, threshold=0.0, filters: dict | None = None) -> Search
             detail="Failed to create an embedding for the search query.",
         ) from error
     similarity_scores: list[SearchResult] = []
-    filters = filters or {}
 
     for record in chunk_records:
         chunk = record["chunk"]
-        if any(chunk.get(field) != value for field, value in filters.items()):
-            continue
         score = cosine_similarity(query_embedding, record["embedding"])
         if score >= threshold:
             similarity_scores.append(

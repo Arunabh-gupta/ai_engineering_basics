@@ -2,7 +2,7 @@ from openai import OpenAI, APIConnectionError, APITimeoutError, RateLimitError
 from models.AskResponse import AskResponse
 from dotenv import load_dotenv
 from app.config_reader import get_config, ModelConfig
-
+from pydantic import BaseModel
 import time
 class TransientLLMError(Exception):
     """Raised when an API error occurs that is safe to retry (timeouts, 5xx, rate limits)."""
@@ -16,24 +16,28 @@ class LLMClient:
         )
         self.config = config
 
-    def complete(self, prompt: list[dict]) -> str | None:
+    def complete(self, prompt: list[dict], response_format: type[BaseModel] | dict[str, any] | None = None,) -> str | None:
         completion = None
 
         max_retries = 3
         backoff = 1
+        request_kwargs: dict[str, any] = {
+            "model": self.config.model,
+            "messages": prompt,
+            "temperature": self.config.temperature,
+            "top_p": self.config.top_p,
+            "max_tokens": self.config.max_tokens,
+        }
+        if response_format is not None:
+            request_kwargs["response_format"] = response_format
         for attempt in range(1, max_retries+1):
 
             try:
                 completion = self.client.chat.completions.parse(
-                    model=self.config.model,
-                    messages=prompt,
-                    temperature=self.config.temperature,
-                    top_p=self.config.top_p,
-                    max_tokens=self.config.max_tokens,
-                    response_format=AskResponse
+                    **request_kwargs
                 )
                 if len(completion.choices) > 0 and completion.choices[0].message and completion.choices[0].message.content:
-                    model_response = completion.choices[0].message.content
+                    model_response = completion.choices[0].message.parsed
                 else:
                     model_response = "No response from ai model"
                 return model_response
