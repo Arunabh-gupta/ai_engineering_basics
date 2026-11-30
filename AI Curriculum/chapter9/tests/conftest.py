@@ -11,7 +11,8 @@ from tests.fake_redis import FakeRedis
 def fake_redis(monkeypatch):
     """Use an isolated in-memory Redis substitute for each test."""
     from redis_store import redis_service
-    from utils import chunking, search
+    from services.chunking import chunking
+    from utils import search
 
     client = FakeRedis()
     monkeypatch.setattr(redis_service, "redis_client", client)
@@ -24,7 +25,8 @@ def fake_redis(monkeypatch):
 def mocked_embedding_client(monkeypatch):
     """Return deterministic query and chunk embeddings without provider calls."""
     from app import embedding_client as embedding_module
-    from utils import chunking, search
+    from services.chunking import chunking
+    from utils import search
 
     class MockEmbeddingClient:
         def __init__(self):

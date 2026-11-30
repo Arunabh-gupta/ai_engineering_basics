@@ -3,8 +3,7 @@ from models.SearchResponse import SearchResult
 
 
 SYSTEM_PROMPT = """Answer the user's question using ONLY the provided context.
-If the context does not contain enough information, state that clearly.
-Cite sources inline using bracketed numbers like [1] or [2]."""
+If the context does not contain enough information, state that clearly."""
 
 def build_prompt(query: str, results: list[SearchResult]) -> list[dict[str, str]]:
     context_str = simple_formatter.context_formatter(results, max_chars=12000, include_ids=True)

@@ -1,0 +1,121 @@
+[
+  {
+    "query_id": "q_001",
+    "query_type": "direct_fact",
+    "question": "Where does the Bennet family live?",
+    "expected_values": {
+  "answer": "Based on the provided text, the Bennet family lives at Longbourn. This is directly stated in chunk [1]: \"Mrs. Bennet was most pressingly civil in her hope of seeing the whole family soon at Longbourn.\"",
+  "sources": [
+    {
+      "document_id": "pride_and_prejudice.txt",
+      "chunk_id": "pride_and_prejudice.txt_chunk_189",
+      "score": 0.41210407093622975
+    }
+  ]
+}
+  },
+  {
+    "query_id": "q_002",
+    "query_type": "conceptual",
+    "question": "Why does Elizabeth initially dislike Darcy?",
+    "expected_values": {
+  "answer": "Elizabeth initially dislikes Darcy because she perceives him as proud and disagreeable. The text states she thinks him \"very disagreeable\" after spending four days in the same house with him, and that \"Everybody is disgusted with his pride.\" Her first impression is shaped by his cold manner upon their initial meeting, as noted by Wickham: \"Are you much acquainted with Mr. Darcy?\" followed by her response that she finds him very disagreeable, and the general sentiment in Hertfordshire that he is disliked due to his pride.",
+  "sources": [
+    {
+      "document_id": "pride_and_prejudice.txt",
+      "chunk_id": "pride_and_prejudice.txt_chunk_146",
+      "score": 0.5881036325833704
+    }
+  ]
+}
+  },
+  {
+    "query_id": "q_003",
+    "query_type": "multi_chunk",
+    "question": "How does Elizabeth's opinion of Darcy change over time?",
+    "expected_values": {
+  "answer": "According to the provided passages, Elizabeth's opinion of Darcy evolves from initial dislike to deep respect and love. Early on, she feels ashamed of ever disliking him, recognizing his proud and unpleasant exterior (chunk [2]), but gradually respects his valuable qualities, though unwillingly at first (chunk [2]). Over time, her estimation undergoes a 'gradual change,' as she becomes convinced his affection has 'stood the test of many months' suspense' and enumerates his good qualities to her father (chunk [1]). She ultimately declares she loves him, calling him 'perfectly amiable' and insisting others do not know his true character (chunk [3]). Her father, initially skeptical, concedes that Darcy 'deserves you' and is 'the kind of man... to whom I should never dare refuse anything,' fully accepting the match (chunks [1] and [3]).",
+  "sources": [
+    {
+      "document_id": "pride_and_prejudice.txt",
+      "chunk_id": "pride_and_prejudice.txt_chunk_616",
+      "score": 0.5839346180461751
+    },
+    {
+      "document_id": "pride_and_prejudice.txt",
+      "chunk_id": "pride_and_prejudice.txt_chunk_437",
+      "score": 0.5637916573704186
+    },
+    {
+      "document_id": "pride_and_prejudice.txt",
+      "chunk_id": "pride_and_prejudice.txt_chunk_615",
+      "score": 0.5622073346328526
+    }
+  ]
+}
+  },
+  {
+    "query_id": "q_004",
+    "query_type": "neighboring_context",
+    "question": "What happens immediately after Darcy's first proposal to Elizabeth?",
+    "expected_values": {
+  "answer": "According to the provided text (chunk 1 from *Pride and Prejudice*), immediately after Mr. Darcy finishes his proposal beginning with `In vain have I struggled...`, Elizabeth is `astonished` and `stared, coloured, doubted, and was silent.` Darcy interprets her silence as sufficient encouragement and immediately continues his avowal of his feelings for her. However, the excerpt ends mid‑sentence as he begins discussing `His sense of her inferiority, of its being a degradation, of the famili...`",
+  "sources": [
+    {
+      "document_id": "pride_and_prejudice.txt",
+      "chunk_id": "pride_and_prejudice.txt_chunk_321",
+      "score": 0.47996513243754924
+    }
+  ]
+}
+  },
+  {
+    "query_id": "q_005",
+    "query_type": "paraphrased",
+    "question": "What causes the conflict between Elizabeth and Darcy?",
+    "expected_values": {
+  "answer": "The conflict between Elizabeth Bennet and Mr. Darcy in Pride and Prejudice stems from a collision of their titular flaws—Darcy’s aristocratic pride and Elizabeth’s defensive prejudice—compounded by specific misunderstandings and external manipulation",
+  "sources": [],
+  "notes": "Expected answer exists, but relevant chunk has not yet been identified."
+}
+},
+{
+  "query_id": "q_006",
+  "query_type": "entity",
+  "question": "Who is Mr. Bingley interested in?",
+  "expected_values": {
+    "answer": "Mr. Bingley is interested in Jane Bennet, Elizabeth’s eldest sister.",
+    "sources": [],
+    "notes": "Expected answer exists, but relevant chunk has not yet been identified."
+}
+  },
+  {
+    "query_id": "q_007",
+    "query_type": "ambiguous",
+    "question": "What proposal was rejected?",
+    "expected_values": {
+  "answer": "Mr. Collins's proposal of marriage to Elizabeth Bennet.",
+  "sources": [
+    {
+      "document_id": "pride_and_prejudice.txt",
+      "chunk_id": "pride_and_prejudice.txt_chunk_198",
+      "score": 0.2668408208803786
+    },
+    {
+      "document_id": "pride_and_prejudice.txt",
+      "chunk_id": "pride_and_prejudice.txt_chunk_195",
+      "score": 0.2459072764494261
+    }
+  ]
+}
+  },
+  {
+    "query_id": "q_008",
+    "query_type": "unanswerable",
+    "question": "What is Darcy's favorite food?",
+    "expected_values": {
+  "answer": "Jane Austen never mentions Mr. Darcy’s favorite food in *Pride and Prejudice* (the closest food-related detail is his appreciation for the well-kept gardens and summer fruit—like grapes, peaches, and nectarines—at Pemberley in Volume III, Chapter 1).",
+  "sources": []
+}
+  }
+]

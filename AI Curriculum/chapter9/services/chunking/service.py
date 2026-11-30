@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi import HTTPException, UploadFile
 
-from utils.chunking import get_document_chunks as chunk_text
+from services.chunking.chunking import get_document_chunks as chunk_text
 from models.CreateChunksRequest import CreateChunksRequest
 from models.CreateChunksResponse import CreateChunksResponse
 

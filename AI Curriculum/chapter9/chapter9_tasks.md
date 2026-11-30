@@ -1,54 +1,65 @@
 # Chapter 9 — Better RAG
 
-Improve the Chapter 8 RAG system by measuring and improving retrieval quality.
+Improve the Chapter 8 RAG pipeline without spending most of the chapter building a large manually labeled evaluation dataset.
+
+The focus is practical retrieval improvement. Formal RAG evaluation metrics and frameworks will be studied through articles and examples rather than implemented fully here.
 
 ## Tasks
 
-### Step 1 — Create a retrieval evaluation dataset
+### Step 1 — Establish a small smoke-test set
 
-Create questions with expected relevant document and chunk IDs. Include easy, ambiguous, and multi-part questions.
+Create only 5–10 representative questions:
+
+- questions answered by the document
+- one question requiring multiple chunks
+- one question with no answer in the document
+- one ambiguous question
+
+Use document-level expectations where possible. Do not manually label every chunk.
 
 ### Step 2 — Compare chunking strategies
 
-Compare fixed-size chunking, sentence-aware chunking, paragraph chunking, and different overlap values.
+Compare two or three strategies, such as fixed-size chunks, sentence-aware chunks, and different overlap values. Use the smoke-test questions to inspect retrieval and answer quality manually.
 
-### Step 3 — Measure retrieval quality
+### Step 3 — Add neighboring-chunk retrieval
 
-Implement simple `precision@k`, `recall@k`, and mean similarity metrics using the evaluation dataset.
+When a chunk is selected, optionally include adjacent chunks to preserve information that crosses a chunk boundary.
 
-### Step 4 — Add query rewriting
+### Step 4 — Add metadata filtering
 
-Create a query transformation step that expands vague questions or converts conversation-dependent questions into standalone search queries.
+Support filters such as document ID, source, category, chapter, or date. Verify that filtering happens before final ranking.
 
-### Step 5 — Add metadata filtering
+### Step 5 — Add context selection
 
-Allow filters such as document ID, source, category, chapter, or date to reduce the retrieval search space.
+Remove duplicate or highly overlapping chunks, preserve useful ordering, and enforce a context-size budget before calling the LLM.
 
-### Step 6 — Add context selection
+### Step 6 — Add query rewriting
 
-Remove duplicate, overlapping, or low-value chunks before constructing the final prompt. Enforce a context budget.
+Create a simple query transformation step for vague or conversation-dependent questions. Compare retrieval using the original and rewritten queries.
 
-### Step 7 — Implement neighboring-chunk retrieval
+### Step 7 — Implement a simple reranking experiment
 
-When a chunk is selected, optionally include adjacent chunks to preserve context that crossed a chunk boundary.
+Retrieve a larger candidate set, then rerank candidates using a simple heuristic or reranker model. Compare the final context with the baseline.
 
-### Step 8 — Implement a simple reranker
+### Step 8 — Improve citation validation
 
-Retrieve a larger candidate set, then rerank candidates before sending only the best chunks to the LLM.
+Require source IDs in the structured answer and verify that every returned citation belongs to the retrieved source set.
 
-### Step 9 — Improve citations
+### Step 9 — Test failure modes
 
-Require source IDs in the structured answer and validate that every citation belongs to the retrieved source set.
+Test no relevant context, oversized context, duplicate chunks, conflicting chunks, invalid citations, vague queries, and embedding or Redis failures.
 
-### Step 10 — Test RAG failure modes
+### Step 10 — Read about formal RAG evaluation
 
-Test vague queries, no-answer queries, duplicate chunks, conflicting documents, oversized context, invalid citations, and retrieval failures.
+Study precision@k, recall@k, MRR, nDCG, faithfulness, answer relevancy, context precision, and context recall. Review how tools such as Ragas and DeepEval use evaluation datasets.
 
-### Step 11 — Compare versions
+Do not build a large evaluation framework for this chapter.
 
-Compare the Chapter 8 baseline with the improved system using the same evaluation dataset. Record retrieval metrics, answer quality, latency, and token usage.
+### Step 11 — Compare the baseline and improved pipeline
 
-### Step 12 — Review
+Using the small smoke-test set, compare retrieved-context relevance, answer groundedness, citation correctness, latency, and prompt size. Record qualitative observations rather than claiming statistically significant benchmark results.
 
-Run the improved service in Docker, write interview answers, and request a final review and rating.
+### Step 12 — Final review
+
+Run the improved service in Docker, write interview answers, create Chapter 9 notes, and request a final review and rating.
 

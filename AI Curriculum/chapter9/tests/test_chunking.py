@@ -1,6 +1,6 @@
 import json
 
-from utils.chunking import get_document_chunks
+from services.chunking.chunking import get_document_chunks
 
 
 def test_chunk_ingestion_saves_chunks_and_embeddings(

@@ -6,7 +6,7 @@ from models.CreateChunksResponse import CreateChunksResponse
 from models.EvaluationResult import EvaluationResult
 from models.AskResponse import AskResponse
 from services.vector_search_service import vector_search
-from services.chunking_service import create_chunks_from_upload
+from services.chunking.service import create_chunks_from_upload
 from services.ai_service import answer
 from evaluation.evaluation import get_queries_evaluation
 
@@ -45,7 +45,7 @@ async def create_document_chunks(
 @app.post("/evaluate", response_model=list[EvaluationResult])
 async def get_evaluation(
     file: UploadFile,
-    top_k: int
+    top_k: int = 3,
 ) -> list[EvaluationResult]:
     results = await get_queries_evaluation(file, top_k)
     return results
