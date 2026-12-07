@@ -1,0 +1,124 @@
+[
+    {
+        "type": "function",
+        "function": {
+            "name": "get_horoscope",
+            "description": "Get today's horoscope for an astrological sign.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "sign": {
+                        "type": "string",
+                        "description": "An astrological sign such as Aquarius or Taurus."
+                    }
+                },
+                "required": ["sign"],
+                "additionalProperties": false
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "calculate",
+            "description": "Perform basic arithmetic on two integers.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "a": {"type": "integer"},
+                    "b": {"type": "integer"},
+                    "sign": {
+                        "type": "string",
+                        "enum": ["+", "-", "*", "/", "%"]
+                    }
+                },
+                "required": ["a", "b", "sign"],
+                "additionalProperties": false
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "health",
+            "description": "Check whether the application is healthy.",
+            "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_documents",
+            "description": "Search indexed documents using semantic similarity.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string"},
+                    "top_k": {"type": "integer", "minimum": 1, "maximum": 20},
+                    "threshold": {"type": "number", "minimum": -1.0, "maximum": 1.0}
+                },
+                "required": ["query"],
+                "additionalProperties": false
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "ask_question",
+            "description": "Answer a question using retrieved document context.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string"},
+                    "top_k": {"type": "integer", "minimum": 1, "maximum": 20},
+                    "threshold": {"type": "number", "minimum": -1.0, "maximum": 1.0}
+                },
+                "required": ["query"],
+                "additionalProperties": false
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "create_chunks",
+            "description": "Split document text into overlapping chunks and store them.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string"},
+                    "document_id": {"type": "string"},
+                    "chunk_size": {"type": "integer", "minimum": 1},
+                    "overlap": {"type": "integer", "minimum": 0}
+                },
+                "required": ["text", "document_id"],
+                "additionalProperties": false
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "evaluate_questions",
+            "description": "Evaluate retrieval against a list of labeled questions.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "questions": {
+                        "type": "array",
+                        "items": {"type": "object"}
+                    },
+                    "top_k": {"type": "integer", "minimum": 1, "maximum": 20}
+                },
+                "required": ["questions"],
+                "additionalProperties": false
+            }
+        }
+    }
+]
