@@ -1,0 +1,5 @@
+-app
+-models
+    - user-question with optional top_k and similarity threshold
+    - list of source chunks which were used as context for the llm
+    - final answer : answer string and list of source references ( previous point )
