@@ -1,0 +1,7 @@
+sqlalchemy[asyncio]
+asyncpg
+alembic
+python-dotenv
+fastapi
+uvicorn[standard]
+pydantic>=2,<3
