@@ -1,0 +1,94 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ai_user}:${POSTGRES_PASSWORD:-ai_password}@postgres:5432/${POSTGRES_DB:-ai_curriculum}
+      REDIS_URL: redis://redis:6379/0
+      UPLOAD_DIR: /data/uploads
+    command: uvicorn app.api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - chapter14_uploads:/data/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ai_user}:${POSTGRES_PASSWORD:-ai_password}@postgres:5432/${POSTGRES_DB:-ai_curriculum}
+      REDIS_URL: redis://redis:6379/0
+      UPLOAD_DIR: /data/uploads
+    command: python -m analyzer.main
+    volumes:
+      - chapter14_uploads:/data/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ai_curriculum}
+      POSTGRES_USER: ${POSTGRES_USER:-ai_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ai_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - chapter14_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ai_user} -d ${POSTGRES_DB:-ai_curriculum}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - chapter14_redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  volume-writer:
+    image: alpine:3.20
+    volumes:
+      - chapter14_uploads:/data/uploads
+    command: >-
+      sh -c 'mkdir -p /data/uploads &&
+      echo "created by the API container" > /data/uploads/test-document.txt &&
+      cat /data/uploads/test-document.txt'
+
+  volume-reader:
+    image: alpine:3.20
+    depends_on:
+      volume-writer:
+        condition: service_completed_successfully
+    volumes:
+      - chapter14_uploads:/data/uploads
+    command: cat /data/uploads/test-document.txt
+
+volumes:
+  chapter14_postgres_data: {}
+  chapter14_redis_data: {}
+  chapter14_uploads: {}

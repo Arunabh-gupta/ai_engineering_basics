@@ -1,0 +1,11 @@
+sqlalchemy[asyncio]
+asyncpg
+alembic
+python-dotenv
+fastapi
+uvicorn[standard]
+pydantic>=2,<3
+redis>=5,<8
+openai
+pytest
+python-multipart
